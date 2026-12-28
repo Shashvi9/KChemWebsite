@@ -35,15 +35,15 @@ export const MARKET_GUIDES: Record<string, GuideSection[]> = {
     { heading: 'Browse the range', links: links([DYES, INTER, FOOD, ['Textile dyes', '/industries/textile-dyes']]) },
   ],
   russia: [
-    { heading: 'What buyers in Russia and the CIS order from us', paragraphs: [
-      'Kewin Chemicals, Ahmedabad, India, has manufactured and exported dyes, dye intermediates and food colours since 1999. Buyers in Russia and the CIS most often order acid and metal-complex dyes for wool and polyamide, reactive dyes for cotton, direct dyes for paper, leather dyes, solvent dyes for inks and plastics, and food colours such as tartrazine E102.',
+    { heading: 'Что заказывают у нас покупатели из России и СНГ', paragraphs: [
+      'Kewin Chemicals (Ахмадабад, Индия) производит и экспортирует красители, промежуточные продукты и пищевые красители с 1999 года. Покупатели из России и стран СНГ чаще всего заказывают кислотные и металлокомплексные красители для шерсти и полиамида, активные красители для хлопка, прямые красители для бумаги, красители для кожи, жирорастворимые красители для красок и пластмасс, а также пищевые красители, например тартразин E102. Для каждого продукта на сайте указан номер CAS.',
     ] },
-    { heading: 'Shipping and documents', points: [
-      { term: 'Ports', text: 'FOB Mundra or Nhava Sheva, or CIF/CFR Novorossiysk and St Petersburg.' },
-      { term: 'Documents', text: DOCS },
-      { term: 'Quotes and samples', text: QUOTE },
+    { heading: 'Доставка и документы', points: [
+      { term: 'Порты', text: 'FOB Мундра или Нава Шева, либо CIF/CFR Новороссийск и Санкт-Петербург.' },
+      { term: 'Документы', text: 'Сертификат анализа (COA) на каждую партию. Паспорт безопасности (SDS) и техническое описание (TDS) по запросу, а также коммерческий инвойс, упаковочный лист, коносамент и сертификат происхождения.' },
+      { term: 'Цены и образцы', text: 'Сообщите продукт, количество и порт назначения, и мы пришлём цену. Образцы доступны до первого заказа.' },
     ] },
-    { heading: 'Browse the range', links: links([DYES, INTER, FOOD]) },
+    { heading: 'Ассортимент', links: links([['Красители', DYES[1]], ['Промежуточные продукты', INTER[1]], ['Пищевые красители', FOOD[1]]]) },
   ],
   'west-africa': [
     { heading: 'What buyers in West Africa order from us', paragraphs: [
@@ -93,5 +93,17 @@ export const MARKET_GUIDES: Record<string, GuideSection[]> = {
       { term: 'Preventivi e campioni', text: 'Inviateci prodotto, quantità e porto di destinazione e vi risponderemo con un prezzo. Campioni disponibili prima del primo ordine.' },
     ] },
     { heading: 'Sfoglia la gamma', links: links([['Coloranti', DYES[1]], ['Coloranti per pelle', '/industries/leather-dyes'], ['Coloranti tessili', '/industries/textile-dyes'], ['Intermedi per coloranti', INTER[1]], ['Coloranti alimentari', FOOD[1]]]) },
+  ],
+  'afrique-ouest': [
+    { heading: 'Ce que commandent nos clients d\'Afrique de l\'Ouest', paragraphs: [
+      'Kewin Chemicals fabrique des colorants et des colorants alimentaires au Gujarat, en Inde, depuis 1999. Nos clients au Togo, au Bénin, en Côte d\'Ivoire, au Sénégal, au Burkina Faso et au Mali commandent des colorants réactifs et directs pour la teinture artisanale et le batik, des colorants acides pour la laine et le nylon, des colorants basiques et des colorants pour cuir. Pour l\'agroalimentaire, nous fournissons des colorants comme la tartrazine, le jaune orangé S, la carmoisine et le rouge allura, ainsi que des mélanges pour confiseries, boissons et assaisonnements.',
+    ] },
+    { heading: 'Expédition et documents', points: [
+      { term: 'Ports', text: 'FOB Mundra ou Nhava Sheva, ou CIF/CFR Lomé, Cotonou, Abidjan et Dakar. Les chargements mixtes de plusieurs colorants dans un même conteneur sont acceptés.' },
+      { term: 'Prix', text: 'En USD ou en EUR.' },
+      { term: 'Documents', text: 'Certificat d\'analyse (COA) pour chaque lot. Fiche de données de sécurité (FDS) et fiche technique (TDS) sur demande, ainsi que facture commerciale, liste de colisage, connaissement et certificat d\'origine.' },
+      { term: 'Devis et échantillons', text: 'Envoyez-nous le produit, la quantité et le port de destination, et nous vous répondrons avec un prix. Échantillons disponibles avant la première commande.' },
+    ] },
+    { heading: 'Parcourir la gamme', links: links([['Colorants', DYES[1]], ['Colorants alimentaires', FOOD[1]], ['Colorants textiles', '/industries/textile-dyes'], ['Colorants pour cuir', '/industries/leather-dyes']]) },
   ],
 };

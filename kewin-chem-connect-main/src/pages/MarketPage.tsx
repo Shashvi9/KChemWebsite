@@ -10,7 +10,7 @@ function Body({ m }: { m: Market }) {
   useSeo(marketSeo(m));
   return (
     <div lang={m.lang} className="container py-10 md:py-14">
-      <Breadcrumbs items={[{ label: 'Markets' }, { label: m.name }]} />
+      <Breadcrumbs items={[{ label: m.crumb ?? 'Markets' }, { label: m.name }]} />
       <header className="mb-6">
         <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{m.h1}</h1>
         <p className="mt-1 text-sm font-medium text-muted-foreground">{m.subtitle ?? 'Manufacturer and exporter in Ahmedabad, Gujarat, India, since 1999'}</p>
@@ -21,7 +21,7 @@ function Body({ m }: { m: Market }) {
       </header>
       <Guide sections={MARKET_GUIDES[m.slug] ?? []} />
       <nav aria-label="Other markets" className="mt-12 border-t pt-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Other markets</p>
+        <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">{m.others ?? 'Other markets'}</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {MARKETS.filter((x) => x.slug !== m.slug).map((x) => (
             <li key={x.slug}><Link to={marketPath(x)} className="inline-block rounded-sm border bg-card px-3 py-1.5 text-sm hover:border-primary hover:text-primary">{x.name}</Link></li>

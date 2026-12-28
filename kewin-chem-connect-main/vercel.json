@@ -18,6 +18,11 @@
       "permanent": true
     },
     {
+      "source": "/category/dyes-intermediates/solvent-dyes",
+      "destination": "/category/solvent-dyes",
+      "permanent": true
+    },
+    {
       "source": "/products/27-di-hydroxy-naphthalene",
       "destination": "/products/27-dihydroxy-naphthalene",
       "permanent": true

@@ -24,7 +24,7 @@ export type ProductDetail = Product & {
 const HOUR = 60 * 60 * 1000;
 
 // ponytail: display order lives here until categories.sort_order is set in the DB (admin), then drop this.
-const CATEGORY_ORDER = ['dyes-intermediates', 'dye-intermediates', 'food-pharma-colors', 'pigments', 'surfactants-emulsifiers', 'cosmetic-ingredients',
+const CATEGORY_ORDER = ['dyes-intermediates', 'solvent-dyes', 'dye-intermediates', 'food-pharma-colors', 'pigments', 'surfactants-emulsifiers', 'cosmetic-ingredients',
   'food-emulsifiers', 'pharmaceutical-products'];
 const rank = (slug: string) => (CATEGORY_ORDER.indexOf(slug) + 1 || 99);
 export const sortOverview = (cats: CategorySummary[]) => [...cats].sort((a, b) => rank(a.slug) - rank(b.slug));
@@ -35,7 +35,6 @@ const RANGE_GROUPS: Record<string, [string, string[]][]> = {
     ['Basic', ['basic-dyes-liquid', 'basic-dyes-powder']],
     ['Reactive', ['reactive-dyes-he', 'reactive-dyes-hot-brand', 'reactive-dyes-me', 'reactive-printing-dyes', 'vinyl-sulphone-base-dyes']],
     ['Direct', ['direct-dyes']],
-    ['Solvent', ['solvent-dyes']],
   ],
 };
 
@@ -166,12 +165,13 @@ const LABELS: Record<string, string> = {
   hue: 'Hue',
   solubility: 'Solubility',
   dye_content: 'Dye content (typical)',
+  suitable_polymers: 'Suitable polymers',
   light_fastness: 'Light fastness (typical)',
   wash_fastness: 'Wash fastness (typical)',
 };
 
 /** Data-sheet fields: shown on product pages, kept out of range tables to keep those scannable. */
-export const DETAIL_ONLY = new Set(['chemical_class', 'appearance', 'hue', 'solubility', 'dye_content', 'light_fastness', 'wash_fastness', 'description', 'shade_hex']);
+export const DETAIL_ONLY = new Set(['chemical_class', 'appearance', 'hue', 'solubility', 'dye_content', 'light_fastness', 'wash_fastness', 'description', 'shade_hex', 'suitable_polymers']);
 /** Used for visuals only, never shown as a data row. */
 export const NOT_A_SPEC = new Set(['shade_hex']);
 

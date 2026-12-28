@@ -39,14 +39,17 @@ const INTERMEDIATES: Supply = {
 const SPECIALITY: Supply = { ...INTERMEDIATES, forms: 'Liquid, paste, flakes or powder, as listed in the TDS' };
 
 const BY_CATEGORY: Record<string, Supply> = {
-  'dyes-intermediates': DYES, 'dye-intermediates': INTERMEDIATES, 'food-pharma-colors': DYES, pigments: DYES,
+  'dyes-intermediates': DYES, 'solvent-dyes': DYES, 'dye-intermediates': INTERMEDIATES, 'food-pharma-colors': DYES, pigments: DYES,
   'surfactants-emulsifiers': SPECIALITY, 'cosmetic-ingredients': SPECIALITY, 'food-emulsifiers': SPECIALITY,
 };
 
 const BY_RANGE: Record<string, Partial<Supply>> = {
   'basic-dyes-liquid': { forms: 'Liquid', strength: undefined, packing: '50 kg or 200 kg HDPE drums; 1,000 kg IBC on request' },
   'reactive-printing-dyes': { forms: 'Powder or granules' },
-  'solvent-dyes': { forms: 'Powder or granules' },
+  'solvent-dyes-for-plastics': { forms: 'Powder or granules' },
+  'metal-complex-solvent-dyes': { forms: 'Powder or granules' },
+  'solvent-dyes-wood-stains-inks': { forms: 'Powder or granules' },
+  'fuel-oil-dyes': { forms: 'Liquid', strength: undefined, packing: '50 kg or 200 kg HDPE drums; 1,000 kg IBC on request' },
 };
 
 export function supplyFor(categorySlug: string, rangeSlug: string): Supply | undefined {

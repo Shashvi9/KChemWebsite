@@ -20,6 +20,11 @@ export const INDUSTRIES: Industry[] = [
   { slug: 'wood-stain-dyes', name: 'Wood stain dyes', keyword: 'Wood Stain Dyes', applications: ['wood-stain'], uses: 'wood stains and wood finishes' },
   { slug: 'aluminium-anodizing-dyes', name: 'Aluminium anodizing dyes', keyword: 'Aluminium Anodizing Dyes', applications: ['aluminium-anodizing'],
     uses: 'colouring anodized aluminium' },
+  { slug: 'plastic-dyes', name: 'Dyes for plastics & masterbatch', keyword: 'Plastic Dyes', applications: ['plastics-masterbatch', 'polyester-fibre'],
+    uses: 'colouring plastics, masterbatch and polyester fibre' },
+  { slug: 'fuel-oil-dyes', name: 'Fuel & oil dyes', keyword: 'Fuel Dyes', applications: ['fuel-oil'], uses: 'colouring and marking fuels, oils and lubricants' },
+  { slug: 'paint-coating-dyes', name: 'Dyes for paints & coatings', keyword: 'Paint & Coating Dyes', applications: ['paints-coatings'],
+    uses: 'paints, lacquers and coatings' },
 ];
 
 /** Application name (as shown in product data) -> industry, for linking. */
@@ -27,6 +32,8 @@ const BY_APP_NAME: Record<string, Industry> = {
   'Wool Dyeing': INDUSTRIES[0], 'Polyamide Dyeing': INDUSTRIES[0], 'Silk Dyeing': INDUSTRIES[0], 'Cotton Dyeing': INDUSTRIES[0],
   'Leather Dyeing': INDUSTRIES[1], 'Paper Dyeing': INDUSTRIES[2], 'Ink Manufacturing': INDUSTRIES[3],
   'Wood Stain': INDUSTRIES[4], 'Aluminium Anodizing': INDUSTRIES[5],
+  'Plastics & Masterbatch': INDUSTRIES[6], 'Polyester Fibre Spin Dyeing': INDUSTRIES[6], 'Fuel, Oil & Lubricant Colouring': INDUSTRIES[7],
+  'Paints & Coatings': INDUSTRIES[8],
 };
 export const industryForApplication = (name: string) => BY_APP_NAME[name.trim()];
 export const findIndustry = (slug?: string) => INDUSTRIES.find((i) => i.slug === slug);

@@ -131,7 +131,7 @@ export const INDUSTRY_GUIDES: Record<string, GuideSection[]> = {
         'Choose by the ink vehicle (water or solvent), the solubility you need at working strength, the substrate, and the fastness the print must have to light and water. Check compatibility with the resins and additives in your formulation.',
         'The products below are listed for ink manufacturing; for solvent-based inks, see our solvent dyes. Kewin Chemicals can send samples with a technical data sheet for trials in your formulation.',
       ],
-      links: [{ label: 'Solvent dyes', to: '/category/dyes-intermediates/solvent-dyes' }],
+      links: [{ label: 'Solvent dyes', to: '/category/solvent-dyes' }],
     },
   ],
 
@@ -155,7 +155,7 @@ export const INDUSTRY_GUIDES: Record<string, GuideSection[]> = {
         'Consider whether your stain is water- or solvent-based, the wood species, the shade and depth you need, and light fastness, which matters for furniture and flooring exposed to daylight. Shades vary between wood species, so trial on the actual wood.',
         'The products below are listed for wood stains; for solvent-based stains, see our solvent dyes. Kewin Chemicals can send samples with a technical data sheet for trials.',
       ],
-      links: [{ label: 'Solvent dyes', to: '/category/dyes-intermediates/solvent-dyes' }],
+      links: [{ label: 'Solvent dyes', to: '/category/solvent-dyes' }],
     },
   ],
 
@@ -186,6 +186,79 @@ export const INDUSTRY_GUIDES: Record<string, GuideSection[]> = {
         'Choose by the shade, the light fastness the part needs indoors or outdoors, and stability in your dye bath. Test on your own anodized parts, since the oxide layer and sealing process affect the final colour.',
         'Kewin Chemicals can send samples with a technical data sheet for trials on your line.',
       ],
+    },
+  ],
+
+  'plastic-dyes': [
+    {
+      heading: 'What are dyes for plastics?',
+      paragraphs: [
+        'Plastics are coloured either with polymer-soluble solvent dyes, which dissolve in the polymer melt, or with pigments, which stay as fine particles. Solvent dyes give transparent, brilliant shades in clear and tinted plastics; pigments give opaque colour and are used where the polymer will not dissolve a dye.',
+        'Both are usually supplied to moulders as masterbatch or compounds, and solvent dyes are also used in spin dyeing polyester fibre.',
+      ],
+    },
+    {
+      heading: 'Colourants by polymer',
+      points: [
+        { term: 'Styrenics and PMMA', text: 'PS, HIPS, SAN, ABS and PMMA take a wide range of solvent dyes for transparent and translucent parts.' },
+        { term: 'PC, PET and PBT', text: 'Engineering plastics processed at high temperature need dyes with high heat stability, such as anthraquinone and perinone solvent dyes.' },
+        { term: 'Polyester fibre', text: 'Spin dyeing PET fibre uses heat-stable solvent dyes and polymer-soluble pigments added as fibre-grade masterbatch.' },
+        { term: 'Polyolefins', text: 'PE and PP do not dissolve solvent dyes well, so they are coloured with pigments.' },
+      ],
+    },
+    {
+      heading: 'How to choose',
+      paragraphs: [
+        'Choose by the polymer, its processing temperature, the transparency you need, and light fastness for outdoor parts. Each product page lists the polymers it suits. Kewin Chemicals can send samples with a technical data sheet for trials in your masterbatch.',
+      ],
+      links: [{ label: 'Solvent dyes for plastics', to: '/category/solvent-dyes/solvent-dyes-for-plastics' }, { label: 'Pigments for plastics', to: '/category/pigments/pigments-for-plastics' }],
+    },
+  ],
+
+  'fuel-oil-dyes': [
+    {
+      heading: 'What are fuel and oil dyes?',
+      paragraphs: [
+        'Fuel and oil dyes are liquid solvent dyes that dissolve in petrol, diesel, kerosene, lubricants, hydraulic fluids and waxes. They are added at very low dose to identify grades, mark tax-rebated fuel, brand products and deter theft, without changing the fuel’s properties.',
+      ],
+    },
+    {
+      heading: 'How they are used',
+      points: [
+        { term: 'Fiscal marking', text: 'Governments require dyed fuel for lower-tax uses such as agriculture or heating oil, so it can be told apart at a glance.' },
+        { term: 'Grade identification', text: 'Different colours separate fuel grades and lubricant types in storage and at the pump.' },
+        { term: 'Oils, lubricants and waxes', text: 'The same dyes colour hydraulic fluids, lubricants and candle wax.' },
+      ],
+    },
+    {
+      heading: 'How to choose',
+      paragraphs: [
+        'Liquid dyes can be pumped and metered directly into the fuel. Choose by the shade required, the dose rate and compatibility with your fuel or oil. Blends for custom shades are available. Kewin Chemicals can send samples for trials.',
+      ],
+      links: [{ label: 'Fuel & oil dyes', to: '/category/solvent-dyes/fuel-oil-dyes' }],
+    },
+  ],
+
+  'paint-coating-dyes': [
+    {
+      heading: 'What are dyes for paints and coatings?',
+      paragraphs: [
+        'Dyes are used in paints, lacquers and coatings where a transparent colour is needed, such as wood lacquers, metallic and foil coatings, and tinted clear coats. Pigments give opaque colour and hiding power.',
+      ],
+    },
+    {
+      heading: 'Colourants by coating type',
+      points: [
+        { term: 'Metal complex solvent dyes', text: 'Very good solubility in alcohols, ketones, esters and glycol ethers, with good light fastness. Used in lacquers, wood coatings and foil printing.' },
+        { term: 'Organic pigments', text: 'Opaque colour with good fastness for paints and industrial coatings.' },
+      ],
+    },
+    {
+      heading: 'How to choose',
+      paragraphs: [
+        'Choose by the solvent system and resin, transparency or hiding power, and light fastness. Kewin Chemicals can send samples with a technical data sheet for trials in your formulation.',
+      ],
+      links: [{ label: 'Metal complex solvent dyes', to: '/category/solvent-dyes/metal-complex-solvent-dyes' }],
     },
   ],
 };

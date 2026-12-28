@@ -26,6 +26,7 @@ const iconBySlug: Record<string, React.ComponentType<{ className?: string }>> = 
   'direct-dyes': Atom,
   'food-and-lake-color': TestTube2,
   'solvent-dyes': Zap,
+  'solvent-dyes-for-plastics': Zap,
   'reactive-dyes': Droplet,
 
   // food-pharma-colors

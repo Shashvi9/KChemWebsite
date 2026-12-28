@@ -5,6 +5,7 @@
 import { useEffect } from 'react';
 import { columnLabel, titleName, topUses, type CategorySummary, type Product, type ProductDetail, type SubcategorySummary } from '@/lib/catalog';
 import type { Industry } from '@/lib/industries';
+import type { Market } from '@/lib/markets';
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, FACILITIES, HEAD_OFFICE, PROFILE_URLS, WHATSAPP_URL } from '@/lib/contact';
 import { FAQS } from '@/content/faq';
 
@@ -169,6 +170,16 @@ export function industrySeo(ind: Industry): Seo {
     description: clip(`${ind.name} for ${ind.uses}, each with its CAS number. Manufacturer, exporter and supplier in ${LOCATION}. Request samples and quotes.`, 158),
     path,
     jsonLd: withContext([breadcrumbs([{ name: ind.name, path }])]),
+  };
+}
+
+export function marketSeo(m: Market): Seo {
+  const path = `/markets/${m.slug}`;
+  return {
+    title: m.title,
+    description: clip(m.description, 158),
+    path,
+    jsonLd: withContext([breadcrumbs([{ name: `Markets: ${m.name}`, path }])]),
   };
 }
 

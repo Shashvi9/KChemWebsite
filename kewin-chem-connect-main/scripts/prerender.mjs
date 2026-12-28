@@ -17,7 +17,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const API = (process.env.PRERENDER_API || 'https://kewinchem-backend.onrender.com/api/v1').replace(/\/$/, '');
 
-const { render, seo, sortOverview, INDUSTRIES } = await import(path.join(root, 'dist-server', 'entry-server.js'));
+const { render, seo, sortOverview, INDUSTRIES, MARKETS } = await import(path.join(root, 'dist-server', 'entry-server.js'));
 
 async function getJson(url, tries = 4) {
   for (let i = 1; ; i++) {
@@ -98,6 +98,12 @@ for (const ind of INDUSTRIES) {
   const iPath = `/industries/${ind.slug}`;
   await write(iPath, page(iPath, [...base, [['industry', ind.slug], rows]], seo.industrySeo(ind)));
   sitemap.push({ path: iPath });
+}
+
+for (const m of MARKETS) {
+  const mPath = `/markets/${m.slug}`;
+  await write(mPath, page(mPath, base, seo.marketSeo(m)));
+  sitemap.push({ path: mPath });
 }
 
 let noindex = 0;

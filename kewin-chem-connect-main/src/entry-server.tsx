@@ -7,6 +7,7 @@ import App, { createQueryClient } from "./App";
 
 export { sortOverview } from "@/lib/catalog";
 export { INDUSTRIES } from "@/lib/industries";
+export { MARKETS } from "@/lib/markets";
 export * as seo from "@/lib/seo";
 
 /** Render one URL with the given query-cache entries; returns markup and the state to hydrate. */

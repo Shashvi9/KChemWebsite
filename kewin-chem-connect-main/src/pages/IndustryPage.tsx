@@ -27,7 +27,7 @@ export function industryIntro(ind: Industry, products: Product[], overview: Cate
   ].filter(Boolean).join(' ');
 }
 
-function Guide({ sections }: { sections: GuideSection[] }) {
+export function Guide({ sections }: { sections: GuideSection[] }) {
   return (
     <section className="mt-14 max-w-3xl space-y-10">
       {sections.map((sec) => (
@@ -44,9 +44,13 @@ function Guide({ sections }: { sections: GuideSection[] }) {
               ))}
             </dl>
           )}
-          {sec.links?.map((l) => (
-            <Link key={l.to} to={l.to} className="mt-3 inline-block text-sm font-medium text-primary hover:underline">{l.label} →</Link>
-          ))}
+          {sec.links && (
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+              {sec.links.map((l) => (
+                <Link key={l.to} to={l.to} className="text-sm font-medium text-primary hover:underline">{l.label} →</Link>
+              ))}
+            </div>
+          )}
         </div>
       ))}
     </section>

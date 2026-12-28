@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/s
 import { SearchBar } from '@/components/search/SearchBar';
 import { useCatalogOverview } from '@/lib/catalog';
 import { INDUSTRIES, industryPath } from '@/lib/industries';
+import { MARKETS, marketPath } from '@/lib/markets';
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL, WHATSAPP_URL } from '@/lib/contact';
 import { cn } from '@/lib/utils';
 import logo from '@/assets/logo.png';
@@ -99,6 +100,21 @@ function IndustriesMenu() {
   );
 }
 
+function MarketsMenu() {
+  const location = useLocation();
+  return (
+    <NavMenu label="Markets" active={location.pathname.startsWith('/markets')}>
+      <ul className="w-64 rounded-md border bg-card p-2 shadow-hover">
+        {MARKETS.map((m) => (
+          <li key={m.slug}>
+            <Link to={marketPath(m)} className="block rounded-sm px-3 py-2 text-sm font-medium hover:bg-secondary/60">{m.name}</Link>
+          </li>
+        ))}
+      </ul>
+    </NavMenu>
+  );
+}
+
 function MobileMenu() {
   const { data } = useCatalogOverview();
   const [open, setOpen] = useState(false);
@@ -135,6 +151,12 @@ function MobileMenu() {
                 {INDUSTRIES.map((i) => <li key={i.slug}><Link to={industryPath(i)} className="block font-medium">{i.name}</Link></li>)}
               </ul>
             </div>
+            <div className="border-t pt-5">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Markets</p>
+              <ul className="space-y-2">
+                {MARKETS.map((m) => <li key={m.slug}><Link to={marketPath(m)} className="block font-medium">{m.name}</Link></li>)}
+              </ul>
+            </div>
             <div className="space-y-2 border-t pt-5">
               <Link to="/about" className="block font-medium">About</Link>
               <Link to="/contact" className="block font-medium">Contact</Link>
@@ -166,6 +188,7 @@ export const Header = () => (
       <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
         <ProductsMenu />
         <IndustriesMenu />
+        <MarketsMenu />
         <NavLink to="/about" className={navLink}>About</NavLink>
         <NavLink to="/contact" className={navLink}>Contact</NavLink>
       </nav>

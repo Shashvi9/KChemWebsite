@@ -11,7 +11,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'Where is Kewin Chemicals located?',
-    a: `The head office is at ${HEAD_OFFICE}. Products are made at two manufacturing units: ${FACILITIES.map((f) => `${f.name.split('·')[1].trim()} (${f.address})`).join(' and ')}.`,
+    a: `The corporate office is at ${HEAD_OFFICE}. Products are made at three factories: ${FACILITIES.map((f) => `${f.place} (${f.address})`).join('; ')}.`,
   },
   {
     q: 'How long has Kewin Chemicals been in business?',

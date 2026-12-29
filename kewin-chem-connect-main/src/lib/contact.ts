@@ -28,6 +28,7 @@ export async function errorMessage(res: Response): Promise<string> {
 
 export const HEAD_OFFICE = 'C-308, The First, Nyay Marg, near IIM, Vastrapur, Ahmedabad 380015, Gujarat, India';
 export const FACILITIES = [
-  { name: 'Unit 1 · Vatva', address: '214, Phase 2, GIDC Vatva, Ahmedabad, Gujarat', map: 'https://maps.google.com/?q=Kewin+Chemicals+Pvt+Ltd+GIDC+Vatva' },
-  { name: 'Unit 2 · Jhabua', address: '136, A.K.V.N., Jhabua, Madhya Pradesh', map: 'https://maps.google.com/?q=Kewin+Chemicals+Jhabua' },
+  { name: 'Factory 1', place: 'Vatva', address: '214, Phase 2, GIDC Vatva, Ahmedabad, Gujarat', map: 'https://maps.google.com/?q=Kewin+Chemicals+Pvt+Ltd+GIDC+Vatva' },
+  { name: 'Factory 2', place: 'Jhabua', address: '136, A.K.V.N., Jhabua, Madhya Pradesh', map: 'https://maps.google.com/?q=Kewin+Chemicals+Jhabua' },
+  { name: 'Factory 3', place: 'Sayakha', address: 'Sayakha, Bharuch, Gujarat', map: 'https://maps.google.com/?q=21.7938945,72.8069544' },
 ];

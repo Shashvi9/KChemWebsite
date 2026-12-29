@@ -32,7 +32,7 @@ function aboutText(p: ProductDetail) {
   if (a.applications) product.push(`Industrial applications: ${String(a.applications).toLowerCase()}.`);
   return [
     product.join(' '),
-    `Kewin Chemicals has two factories for dyestuffs and dye intermediates and is known for consistent, stable product quality. It exports to ${EXPORT_MARKETS}.`,
+    `Kewin Chemicals has three factories for dyestuffs and dye intermediates and is known for consistent, stable product quality. It exports to ${EXPORT_MARKETS}.`,
   ];
 }
 

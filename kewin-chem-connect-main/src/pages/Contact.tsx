@@ -8,7 +8,7 @@ import { staticSeo, useSeo } from '@/lib/seo';
 
 const offices = [
   {
-    title: "Head Office",
+    title: "Corporate Office",
     icon: MapPin,
     content: (
       <>
@@ -61,13 +61,17 @@ const offices = [
     title: "Factory 2",
     icon: Factory,
     content: (
-      <a
-        href="https://www.google.com/maps/place/Kewin+chemicals+Pvt+Ltd+saykha+unit+1/@21.7939325,70.6977081,8z/data=!4m10!1m2!2m1!1sKewin+Chemicals+Pvt+Ltd+Madhya+Pradesh+!3m6!1s0x395f875a8713e20f:0x83515f38b0b5907a!8m2!3d21.7938945!4d72.8069544!15sCiZLZXdpbiBDaGVtaWNhbHMgUHZ0IEx0ZCBNYWRoeWEgUHJhZGVzaJIBDG1hbnVmYWN0dXJlcqoBbBABKhsiF2tld2luIGNoZW1pY2FscyBwdnQgbHRkKAAyHxABIhtNzCDzeS0vpsqjWU-xWGCmvWb7lFAe6h8ItTMyKhACIiZrZXdpbiBjaGVtaWNhbHMgcHZ0IGx0ZCBtYWRoeWEgcHJhZGVzaOABAA!16s%2Fg%2F11ry58ms9l?authuser=0&entry=ttu&g_ep=EgoyMDI1MDkxNy4wIKXMDSoASAFQAw%3D%3D"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-muted-foreground font-medium hover:underline block"
-      >
+      <a href="https://maps.google.com/?q=Kewin+Chemicals+Jhabua" target="_blank" rel="noopener noreferrer" className="text-muted-foreground font-medium hover:underline block">
         136, A.K.V.N Jhabua, Madhya Pradesh (India)
+      </a>
+    ),
+  },
+  {
+    title: "Factory 3",
+    icon: Factory,
+    content: (
+      <a href="https://maps.google.com/?q=21.7938945,72.8069544" target="_blank" rel="noopener noreferrer" className="text-muted-foreground font-medium hover:underline block">
+        Sayakha, Bharuch, Gujarat (India)
       </a>
     ),
   },

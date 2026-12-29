@@ -108,7 +108,7 @@ function Hero() {
 function Facts() {
   const facts = [
     { value: `${new Date().getFullYear() - YEAR_FOUNDED}+`, label: 'years manufacturing' },
-    { value: '2', label: 'manufacturing units in India' },
+    { value: '3', label: 'factories in India' },
     { value: '20+', label: 'export countries' },
   ];
   return (
@@ -239,15 +239,15 @@ function HowToOrder() {
 }
 
 function Locations() {
-  const places = [{ name: 'Head office', address: HEAD_OFFICE, map: undefined as string | undefined }, ...FACILITIES];
+  const places = [{ name: 'Corporate Office', address: HEAD_OFFICE, map: undefined as string | undefined }, ...FACILITIES];
   return (
     <section className="border-t bg-card py-16 md:py-20">
       <div className="container grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 className="text-3xl font-semibold tracking-tight">Where we make it</h2>
-          <p className="mt-3 text-muted-foreground">Two manufacturing units in western and central India, managed from our Ahmedabad office.</p>
+          <p className="mt-3 text-muted-foreground">Three factories in Gujarat and Madhya Pradesh, managed from our Ahmedabad corporate office.</p>
         </div>
-        <ul className="grid gap-6 sm:grid-cols-3 lg:col-span-8">
+        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4 lg:col-span-8">
           {places.map((p) => (
             <li key={p.name} className="rounded-md border p-5">
               <MapPin className="h-5 w-5 text-primary" aria-hidden />

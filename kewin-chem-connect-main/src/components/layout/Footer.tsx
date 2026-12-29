@@ -62,7 +62,7 @@ export const Footer = () => {
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-2 py-5 text-xs text-white/50 md:flex-row md:justify-between">
           <span>© {new Date().getFullYear()} Kewin Chemicals Pvt. Ltd.</span>
-          <span>Manufacturing units at GIDC Vatva, Gujarat and Jhabua, Madhya Pradesh</span>
+          <span>Factories at GIDC Vatva and Sayakha (Bharuch), Gujarat, and Jhabua, Madhya Pradesh</span>
         </div>
       </div>
     </footer>

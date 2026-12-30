@@ -1,4 +1,5 @@
 from sqlalchemy import create_engine
+from sqlalchemy.pool import NullPool
 from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
 import os
@@ -19,8 +20,7 @@ def database_url() -> str:
 
 DATABASE_URL = database_url()
 
-# Neon suspends idle compute and drops connections: check before use and recycle stale ones.
-engine = create_engine(DATABASE_URL, pool_pre_ping=True, pool_recycle=300, pool_size=5, max_overflow=5)
+engine = create_engine(DATABASE_URL, poolclass=NullPool)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def get_db():

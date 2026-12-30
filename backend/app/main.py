@@ -1,7 +1,7 @@
 import logging
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
@@ -64,12 +64,7 @@ def run_migrations():
 
 @app.get("/health", tags=["Root"])
 def health():
-    """Touches the DB so uptime pings keep both Render and Neon awake."""
-    try:
-        with engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
-    except Exception:
-        raise HTTPException(status_code=503, detail="database unavailable")
+    """Liveness only: no database query, so uptime pings let Neon suspend when idle."""
     return {"status": "ok"}
 
 

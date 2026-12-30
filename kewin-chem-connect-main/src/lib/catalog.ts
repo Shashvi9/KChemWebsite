@@ -3,7 +3,7 @@ import { apiGet } from '@/lib/apiConfig';
 
 export type SubcategorySummary = { id: number; name: string; slug: string; category_id: number; product_count: number };
 export type CategorySummary = { id: number; name: string; slug: string; product_count: number; subcategories: SubcategorySummary[] };
-export type Product = { id: number; name: string; slug?: string | null; attributes: Record<string, string | number> | null; subcategory_id: number };
+export type Product = { id: number; name: string; slug?: string | null; attributes: Record<string, string | number> | null; subcategory_id: number; range_categories?: string[] };
 export type RangeRef = { name: string; slug: string; category_slug: string; category_name: string };
 export type Chemistry = {
   iupac_name: string | null;

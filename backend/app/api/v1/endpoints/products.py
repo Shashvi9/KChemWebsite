@@ -121,7 +121,13 @@ def products_by_application(slugs: str = Query(..., max_length=500), db: Session
     products = (db.query(Product).options(*_LOAD)
                 .filter(Product.is_active.is_(True), Product.id.in_(used_in))
                 .order_by(Product.id).all())
-    return [_product_to_api(p) for p in products]
+    ranges = _ranges_by_product(db, [p.id for p in products])
+    out = []
+    for p in products:
+        item = _product_to_api(p)
+        item.range_categories = list(dict.fromkeys(r.category_slug for r in ranges.get(p.id, [])))
+        out.append(item)
+    return out
 
 
 @router.get("/forms/", response_model=List[str])

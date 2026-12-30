@@ -17,6 +17,26 @@ export function rangeBreakdown(products: Product[], overview: CategorySummary[] 
   return [...n.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+function byCategory(products: Product[], overview: CategorySummary[] | undefined) {
+  const catOf = new Map((overview ?? []).flatMap((c) => c.subcategories.map((sc) => [sc.id, c] as const)));
+  const bySlug = new Map((overview ?? []).map((c) => [c.slug, c] as const));
+  const candidates = (p: Product) => {
+    const own = (p.range_categories ?? []).map((s) => bySlug.get(s)).filter((c): c is CategorySummary => !!c);
+    const primary = catOf.get(p.subcategory_id);
+    return own.length ? own : primary ? [primary] : [];
+  };
+  const votes = new Map<CategorySummary, number>();
+  products.forEach((p) => candidates(p).forEach((c) => votes.set(c, (votes.get(c) ?? 0) + 1)));
+  const groups = new Map<CategorySummary | undefined, Product[]>();
+  for (const p of products) {
+    const c = candidates(p).sort((a, b) => (votes.get(b) ?? 0) - (votes.get(a) ?? 0))[0];
+    groups.set(c, [...(groups.get(c) ?? []), p]);
+  }
+  const order = overview ?? [];
+  return [...groups].map(([cat, items]) => ({ cat, products: items }))
+    .sort((x, y) => (x.cat ? order.indexOf(x.cat) : 99) - (y.cat ? order.indexOf(y.cat) : 99));
+}
+
 export function industryIntro(ind: Industry, products: Product[], overview: CategorySummary[] | undefined) {
   const ranges = rangeBreakdown(products, overview).slice(0, 4).map(([r]) => r.toLowerCase());
   const joined = ranges.length > 1 ? `${ranges.slice(0, -1).join(', ')} and ${ranges[ranges.length - 1]}` : ranges[0];
@@ -71,13 +91,17 @@ function Body({ ind }: { ind: Industry }) {
         {q.data && <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{industryIntro(ind, q.data, overview)}</p>}
       </header>
       <CatalogStatus loading={q.isLoading} error={q.error} onRetry={() => q.refetch()} />
-      {q.data && (
-        <ProductTable
-          products={q.data}
-          categorySlug="industry"
-          subcategorySlug={ind.slug}
-        />
-      )}
+      {q.data && byCategory(q.data, overview).map(({ cat, products }) => (
+        <section key={cat?.slug ?? 'other'} className="mt-10 first:mt-0">
+          {cat && (
+            <h2 className="mb-3 text-xl font-semibold tracking-tight">
+              <Link to={`/category/${cat.slug}`} className="hover:text-primary">{cat.name}</Link>
+              <span className="ml-2 text-sm font-normal text-muted-foreground">{products.length}</span>
+            </h2>
+          )}
+          <ProductTable products={products} categorySlug="industry" subcategorySlug={ind.slug} />
+        </section>
+      ))}
       {INDUSTRY_GUIDES[ind.slug] && <Guide sections={INDUSTRY_GUIDES[ind.slug]} />}
       <nav aria-label="Other industries" className="mt-12 border-t pt-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Other industries</p>

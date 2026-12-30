@@ -26,7 +26,7 @@ const SHADES = [
 ];
 
 const CATEGORY_BLURB: Record<string, string> = {
-  'dyes-intermediates': 'Acid, basic, reactive, direct and solvent dyes for textiles, leather, paper and inks.',
+  'dyes-intermediates': 'Acid, basic, reactive and direct dyes for textiles, leather, paper and inks.',
   'dye-intermediates': 'Naphthalene, aniline, phenol, pyrazolone and other intermediates for dye and pigment manufacturing.',
   'food-pharma-colors': 'FD&C, D&C, lake and blended colours for food, beverages, pharmaceuticals and cosmetics.',
   pigments: 'Organic toner and fanal pigments.',

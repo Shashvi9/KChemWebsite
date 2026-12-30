@@ -48,6 +48,7 @@ class Product(ProductBase):
     id: int
     slug: Optional[str] = None
     subcategory_id: int
+    range_categories: List[str] = []
 
     class Config:
         orm_mode = True

@@ -41,9 +41,9 @@ export function industryIntro(ind: Industry, products: Product[], overview: Cate
   const ranges = rangeBreakdown(products, overview).slice(0, 4).map(([r]) => r.toLowerCase());
   const joined = ranges.length > 1 ? `${ranges.slice(0, -1).join(', ')} and ${ranges[ranges.length - 1]}` : ranges[0];
   return [
-    `Kewin Chemicals manufactures and exports dyes for ${ind.uses}, from Ahmedabad, Gujarat, India.`,
+    `Kewin Chemicals manufactures and exports ${ind.products ?? 'dyes'} for ${ind.uses}, from Ahmedabad, Gujarat, India.`,
     joined ? `The range includes ${joined}.` : '',
-    'Each product is listed with its CAS number. Select products to request samples or an export quote.',
+    'Products are listed with their CAS number where one applies. Select products to request samples or an export quote.',
   ].filter(Boolean).join(' ');
 }
 

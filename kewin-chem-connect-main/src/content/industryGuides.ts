@@ -261,4 +261,104 @@ export const INDUSTRY_GUIDES: Record<string, GuideSection[]> = {
       links: [{ label: 'Metal complex solvent dyes', to: '/category/solvent-dyes/metal-complex-solvent-dyes' }],
     },
   ],
+
+  'food-colours': [
+    {
+      heading: 'Colours and flavours for food and beverages',
+      paragraphs: [
+        'Synthetic food colours are water-soluble dyes such as tartrazine, sunset yellow, carmoisine, ponceau 4R, allura red and brilliant blue. They give bright, consistent shades in soft drinks, juices, syrups, candy, jelly, icing, bakery and dairy products. Blended colours give ready shades such as orange, chocolate or green from a single product.',
+        'Which colours are permitted, and at what level, depends on the country and the food. Check the rules for your market and product before use.',
+      ],
+    },
+    {
+      heading: 'What we supply',
+      points: [
+        { term: 'Food colours', text: 'Single synthetic colours, with their E-number and C.I. number listed.' },
+        { term: 'Blended colours', text: 'Ready shades for beverages, confectionery and bakery.' },
+        { term: 'Lake colours', text: 'Insoluble aluminium lakes for coated candy, chewing gum and dry mixes where colour must not bleed.' },
+        { term: 'Flavours and essential oils', text: 'Fruit, mint and gum flavours and food-grade essential oils for drinks, candy, bakery and chewing gum.' },
+      ],
+      links: [{ label: 'Food colours', to: '/category/food-pharma-colors/food-colors' }, { label: 'Fruit flavours', to: '/category/flavours-fruit-extracts/fruit-flavours' }],
+    },
+  ],
+
+  'cosmetic-colours': [
+    {
+      heading: 'Colours for cosmetics',
+      paragraphs: [
+        'Lake colours are insoluble pigments made by fixing a water-soluble dye on aluminium hydroxide. They disperse in oils and waxes without bleeding, so they are used in lipstick, lip gloss, nail polish, blush, eye shadow and foundation. D&C colours and selected solvent dyes are used in soaps, lotions and other personal care products.',
+        'Cosmetic use depends on the colour, the product area (lips, eyes, skin) and the market. Check that a colour is permitted for your product before use.',
+      ],
+    },
+    {
+      heading: 'For lip care',
+      paragraphs: [
+        'Lip balm, lip gloss, lip oil and lip masks are often coloured with lake colours and flavoured with oil-soluble fruit flavours. We supply both, with samples for trials.',
+      ],
+      links: [{ label: 'Lake colours', to: '/category/food-pharma-colors/lake-colors' }, { label: 'Fruit flavours', to: '/category/flavours-fruit-extracts/fruit-flavours' }],
+    },
+  ],
+
+  'soap-detergent-colours': [
+    {
+      heading: 'Colours for soap and detergents',
+      paragraphs: [
+        'Toilet soap, liquid soap, hand wash, laundry detergents, dishwashing liquids and surface cleaners are coloured with water-soluble dyes at low dose. The dye must stay stable in the formulation (pH, surfactants, fragrance, and bleach where present) and should not stain skin, fabric or surfaces.',
+        'Run a stability trial in your own base before scaling up. We can send samples of several shades.',
+      ],
+      links: [{ label: 'Food colours', to: '/category/food-pharma-colors/food-colors' }, { label: 'D&C colours', to: '/category/food-pharma-colors/dc-colors' }],
+    },
+  ],
+
+  'tablet-coating-colours': [
+    {
+      heading: 'Colours for tablets and capsules',
+      paragraphs: [
+        'Tablet film coatings, sugar coatings, hard and soft capsules and syrups are coloured with soluble food colours or with aluminium lakes. Lakes give opaque, even colour in coatings and do not migrate.',
+        'Pharmaceutical use depends on the regulations in each market. Check the permitted colours for your product.',
+      ],
+      links: [{ label: 'Lake colours', to: '/category/food-pharma-colors/lake-colors' }],
+    },
+  ],
+
+  'seed-colours': [
+    {
+      heading: 'Colours for seed',
+      paragraphs: [
+        'Seed is coloured during treatment so that treated seed is easy to identify and to tell apart from grain. Colours are added to the seed treatment or coating slurry and must give even coverage without affecting germination.',
+        'Choose a colour by shade, dose and compatibility with your treatment formulation, then check it in a germination trial.',
+      ],
+    },
+  ],
+
+  'fragrance-aromatherapy': [
+    {
+      heading: 'Essential oils for fragrance and personal care',
+      paragraphs: [
+        'Essential oils are aromatic oils obtained from plants by steam distillation, cold pressing or solvent extraction. They are used in perfumes, incense and agarbatti, room and home fragrance, soaps, shampoos, lotions and skincare, and in aromatherapy.',
+        'Each oil is listed with its botanical name, the plant part used and the extraction method. Quality varies with origin and harvest, so ask for a sample and COA.',
+      ],
+    },
+    {
+      heading: 'Oils by family',
+      points: [
+        { term: 'Citrus oils', text: 'Lemon, orange, lime, bergamot and grapefruit: fresh top notes for perfumes, soaps and cleaners.' },
+        { term: 'Mint oils', text: 'Peppermint, spearmint and cornmint for oral care, balms and cooling products.' },
+        { term: 'Floral oils', text: 'Lavender, rose, jasmine, geranium and ylang ylang for fine fragrance and skincare.' },
+        { term: 'Herbal and woody oils', text: 'Eucalyptus, tea tree, lemongrass, sandalwood, cedarwood, patchouli and vetiver for personal care, incense and aromatherapy.' },
+      ],
+      links: [{ label: 'Essential oils', to: '/category/essential-oils' }],
+    },
+  ],
+
+  'food-fortification': [
+    {
+      heading: 'Vitamins for fortification and supplements',
+      paragraphs: [
+        'Synthetic vitamins are added to flour, rice, milk, edible oil and beverages to fortify them, and are the active ingredients in tablets, capsules, gummies, powders and functional chewing gum. Vitamin premixes combine several vitamins and minerals in one blend made to your formula.',
+        'For animal nutrition, vitamins are supplied as feed-grade products and as premixes for poultry, cattle, aqua and pet food.',
+      ],
+      links: [{ label: 'Synthetic vitamins', to: '/category/vitamins/synthetic-vitamins' }, { label: 'Vitamin premixes', to: '/category/vitamins/vitamin-premixes' }],
+    },
+  ],
 };

@@ -24,7 +24,7 @@ export type ProductDetail = Product & {
 const HOUR = 60 * 60 * 1000;
 
 // ponytail: display order lives here until categories.sort_order is set in the DB (admin), then drop this.
-const CATEGORY_ORDER = ['dyes-intermediates', 'solvent-dyes', 'dye-intermediates', 'food-pharma-colors', 'pigments', 'surfactants-emulsifiers', 'cosmetic-ingredients',
+const CATEGORY_ORDER = ['dyes-intermediates', 'solvent-dyes', 'dye-intermediates', 'food-pharma-colors', 'vitamins', 'essential-oils', 'flavours-fruit-extracts', 'pigments', 'surfactants-emulsifiers', 'cosmetic-ingredients',
   'food-emulsifiers', 'pharmaceutical-products'];
 const rank = (slug: string) => (CATEGORY_ORDER.indexOf(slug) + 1 || 99);
 export const sortOverview = (cats: CategorySummary[]) => [...cats].sort((a, b) => rank(a.slug) - rank(b.slug));
@@ -168,6 +168,10 @@ const LABELS: Record<string, string> = {
   suitable_polymers: 'Suitable polymers',
   light_fastness: 'Light fastness (typical)',
   wash_fastness: 'Wash fastness (typical)',
+  botanical_name: 'Botanical name',
+  part_used: 'Part used',
+  extraction: 'Extraction',
+  forms: 'Forms',
 };
 
 /** Data-sheet fields: shown on product pages, kept out of range tables to keep those scannable. */

@@ -38,9 +38,20 @@ const INTERMEDIATES: Supply = {
 
 const SPECIALITY: Supply = { ...INTERMEDIATES, forms: 'Liquid, paste, flakes or powder, as listed in the TDS' };
 
+const NATURALS: Supply = {
+  ...INTERMEDIATES,
+  forms: 'Liquid or powder, as listed in the TDS',
+  packing: '1 kg, 5 kg and 25 kg HDPE or aluminium containers; 180 kg drums',
+  moq: '5 kg per product; 100 kg per export order',
+  samples: '10–50 ml or g free sample through DHL',
+  documents: 'TDS, MSDS and COA; food-grade documents for food-grade lots',
+};
+const VITAMINS: Supply = { ...NATURALS, forms: 'Powder, granules, beadlets or oil, as listed in the TDS', packing: '1 kg, 5 kg and 25 kg packs; fibre drums' };
+
 const BY_CATEGORY: Record<string, Supply> = {
   'dyes-intermediates': DYES, 'solvent-dyes': DYES, 'dye-intermediates': INTERMEDIATES, 'food-pharma-colors': DYES, pigments: DYES,
   'surfactants-emulsifiers': SPECIALITY, 'cosmetic-ingredients': SPECIALITY, 'food-emulsifiers': SPECIALITY,
+  vitamins: VITAMINS, 'essential-oils': NATURALS, 'flavours-fruit-extracts': NATURALS,
 };
 
 const BY_RANGE: Record<string, Partial<Supply>> = {

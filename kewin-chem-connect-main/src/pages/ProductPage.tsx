@@ -14,6 +14,7 @@ import { industryForApplication, industryPath } from '@/lib/industries';
 
 const KIND: Record<string, string> = {
   dye: 'dye', intermediate: 'dye intermediate', food_color: 'food colour', pigment: 'pigment', pharma: 'pharmaceutical product',
+  vitamin: 'vitamin', essential_oil: 'essential oil', flavour: 'flavour',
 };
 const DOC_LABEL: Record<string, string> = { msds: 'Safety data sheet (MSDS)', tds: 'Technical data sheet (TDS)', coa: 'Certificate of analysis (COA)' };
 
@@ -98,7 +99,7 @@ function Body({ p }: { p: ProductDetail }) {
               {a.cas && <p className="mt-2 font-mono text-muted-foreground">CAS {a.cas}</p>}
               <p className="mt-2 text-sm text-muted-foreground">{name} manufacturer, supplier and exporter in {LOCATION}</p>
             </div>
-            {p.product_type !== 'pharma' && p.product_type !== 'intermediate' && (
+            {['dye', 'food_color', 'pigment'].includes(p.product_type ?? '') && (
               <div className="hidden w-28 shrink-0 sm:block"><Swatch hex={a.shade_hex as string | undefined} hue={a.hue as string | undefined} name={name} /></div>
             )}
           </div>

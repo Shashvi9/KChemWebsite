@@ -86,7 +86,7 @@ function IndustriesMenu() {
   const location = useLocation();
   return (
     <NavMenu label="Industries" active={location.pathname.startsWith('/industries')}>
-      <ul className="w-80 rounded-md border bg-card p-2 shadow-hover">
+      <ul className="grid w-[40rem] grid-cols-2 rounded-md border bg-card p-2 shadow-hover">
         {INDUSTRIES.map((i) => (
           <li key={i.slug}>
             <Link to={industryPath(i)} className="block rounded-sm px-3 py-2 hover:bg-secondary/60">

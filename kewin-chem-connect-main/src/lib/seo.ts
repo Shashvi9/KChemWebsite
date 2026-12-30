@@ -116,6 +116,7 @@ export const LOCATION = 'Ahmedabad, Gujarat, India';
 
 const TYPE_LABEL: Record<string, string> = {
   dye: 'dye', intermediate: 'dye intermediate', food_color: 'food colour', pigment: 'pigment', pharma: 'pharmaceutical product',
+  vitamin: 'vitamin', essential_oil: 'essential oil', flavour: 'flavour',
 };
 
 /** The product's synonyms, without repeats; capped so the markup stays readable. */
@@ -223,7 +224,7 @@ export function llmsTxt(categories: CategorySummary[], industries: Industry[]): 
     for (const s of c.subcategories) lines.push(`  - [${s.name}](${SITE}/category/${c.slug}/${s.slug})`);
   }
   lines.push('', '## Industries', '');
-  for (const i of industries) lines.push(`- [${i.name}](${SITE}/industries/${i.slug}): dyes for ${i.uses}`);
+  for (const i of industries) lines.push(`- [${i.name}](${SITE}/industries/${i.slug}): ${i.products ?? 'dyes'} for ${i.uses}`);
   lines.push('', '## Company', '',
     `- [About](${SITE}/about): company background since 1999`,
     `- [Contact and quotes](${SITE}/contact): samples, prices and export enquiries`,

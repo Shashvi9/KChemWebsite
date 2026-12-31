@@ -46,7 +46,7 @@ const BY_APP_NAME: Record<string, Industry> = {
   'Wool Dyeing': INDUSTRIES[0], 'Polyamide Dyeing': INDUSTRIES[0], 'Silk Dyeing': INDUSTRIES[0], 'Cotton Dyeing': INDUSTRIES[0],
   'Leather Dyeing': INDUSTRIES[1], 'Paper Dyeing': INDUSTRIES[2], 'Ink Manufacturing': INDUSTRIES[3],
   'Wood Stain': INDUSTRIES[4], 'Aluminium Anodizing': INDUSTRIES[5],
-  'Plastics & Masterbatch': INDUSTRIES[6], 'Polyester Fibre Spin Dyeing': INDUSTRIES[6], 'Fuel, Oil & Lubricant Colouring': INDUSTRIES[7],
+  'Plastics & Masterbatch': INDUSTRIES[6], 'Polyester Fibre Spin Dyeing': INDUSTRIES[6], 'Fuel & Lubricant Colouring': INDUSTRIES[7],
   'Paints & Coatings': INDUSTRIES[8],
   'Food & Beverages': INDUSTRIES[9], 'Confectionery & Bakery': INDUSTRIES[9],
   'Cosmetics & Make-up': INDUSTRIES[10], 'Lip Care': INDUSTRIES[10],

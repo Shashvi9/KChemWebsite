@@ -143,4 +143,67 @@ assert cl.get(L, headers=A, params={"q": "vietnam"}).json()["total"] == 1
 assert cl.get(L, headers=A, params={"sort": "password"}).status_code == 400
 csv_text = cl.get(f"{L}export/csv", headers=A, params={"type": "whatsapp"}).text
 assert csv_text.splitlines()[0].startswith("id,created_at,type") and "'=HYPERLINK(evil)" in csv_text  # formula neutralised
+
+# Admin customers
+C = f"{api}/admin/customers/"
+for method, path in [("get", C), ("get", f"{C}235"), ("post", f"{C}upload"), ("post", f"{C}235/followups")]:
+    assert getattr(cl, method)(path).status_code in (401, 403), (method, path)
+
+dup = {"inward_no": 20279, "sample_date": "2011-04-26", "product": "ACID RED 52", "result": "approved", "remark": "SHIPPED"}
+cust = {"p_no": 235, "name": "Dye House\x00 ", "contact": "Mr A", "emails": ["a@example.com", "b@example.com"],
+        "city": "Dhaka", "country": "Bangladesh",
+        "samples": [dup, dup, {"product": "ACID BLUE 9", "result": "pending"}]}
+other = {"p_no": 300, "name": "100% Silk", "samples": [{"product": "ACID RED 18", "result": "not_approved"}]}
+
+
+def up(*customers, confirm=True):
+    return cl.post(f"{C}upload", headers=A, params={"confirm": confirm}, json={"customers": list(customers)})
+
+
+r = cl.post(f"{C}upload", headers=A, json={"customers": [cust]}).json()
+assert r == {"saved": False, "changes": [{"p_no": 235, "name": "Dye House", "previous_name": None,
+                                          "samples_before": 0, "samples_after": 3}]}, r
+assert cl.get(C, headers=A).json()["total"] == 0
+assert up(cust, other).json()["saved"] is True
+assert up(cust, other).status_code == 200
+d = cl.get(f"{C}235", headers=A).json()
+assert d["name"] == "Dye House" and len(d["samples"]) == 3 and d["samples"][-1]["sample_date"] is None, d
+
+F = f"{C}235/followups"
+assert cl.post(F, headers=A, json={"stage": "email_sent", "note": "first", "next_follow_up_on": "2000-01-01"}).status_code == 201
+assert cl.post(F, headers=A, json={"stage": "maybe"}).status_code == 422
+assert cl.post(f"{C}999/followups", headers=A, json={"stage": "replied"}).status_code == 404
+r = cl.get(C, headers=A, params={"due": True}).json()
+assert [i["p_no"] for i in r["items"]] == [235] and r["follow_ups_due"] == 1, r
+assert r["items"][0]["sample_counts"] == {"approved": 2, "pending": 1, "not_approved": 0}, r
+assert r["items"][0]["stage"] == "email_sent", r
+
+r = up({"p_no": 235, "name": "Renamed", "country": None, "samples": [dup]}).json()["changes"][0]
+assert (r["previous_name"], r["samples_before"], r["samples_after"]) == ("Dye House", 3, 1), r
+d = cl.get(f"{C}235", headers=A).json()
+assert d["emails"] == cust["emails"] and d["country"] is None and len(d["samples"]) == 1, d
+assert [(f["note"], f["author"]) for f in d["followups"]] == [("first", "admin")], d
+assert len(cl.get(f"{C}300", headers=A).json()["samples"]) == 1
+
+assert cl.post(F, headers=A, json={"stage": "replied", "note": "second"}).status_code == 201
+assert [f["note"] for f in cl.get(f"{C}235", headers=A).json()["followups"]] == ["second", "first"]
+assert cl.get(C, headers=A).json()["follow_ups_due"] == 0
+
+for q, found in [("b@example", [235]), ("300", [300]), ("100%", [300]), ("%", [300]), ("zzz", [])]:
+    assert [i["p_no"] for i in cl.get(C, headers=A, params={"q": q}).json()["items"]] == found, q
+assert up(cust, cust).status_code == 422
+assert up({**cust, "samples": [{**dup, "result": "maybe"}]}).status_code == 422
+assert cl.get(f"{C}999", headers=A).status_code == 404
+
+from sqlalchemy.exc import DBAPIError  # noqa: E402
+
+with eng.begin() as c:
+    c.execute(text("ALTER TABLE customer_samples ADD CONSTRAINT boom CHECK (product <> 'BOOM')"))
+try:
+    up({"p_no": 235, "name": "Half saved", "samples": [{**dup, "product": "BOOM"}]})
+    raise SystemExit("upload should have failed")
+except DBAPIError:
+    pass
+d = cl.get(f"{C}235", headers=A).json()
+assert d["name"] == "Renamed" and len(d["samples"]) == 1, d
 print("ok")

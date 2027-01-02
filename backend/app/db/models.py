@@ -307,3 +307,55 @@ class Lead(Base):
     legacy_id = Column(Integer)
     created_at = _ts()
     updated_at = _ts(onupdate=func.now())
+
+
+SAMPLE_RESULTS = ("approved", "pending", "not_approved")
+FOLLOWUP_STAGES = ("not_contacted", "email_prepared", "email_sent", "replied", "order_received", "closed_no_order")
+
+
+class Customer(Base):
+    """FoxPro customer, keyed by its P_NO and refreshed by each admin upload."""
+    __tablename__ = "customers"
+
+    p_no = Column(Integer, primary_key=True, autoincrement=False)
+    name = Column(String(255), nullable=False)
+    contact = Column(String(255))
+    emails = Column(ARRAY(String(320)), nullable=False, server_default="{}")
+    city = Column(String(255))
+    country = Column(String(255))
+    created_at = _ts()
+    uploaded_at = _ts()
+
+
+class CustomerSample(Base):
+    """Sample sent to a customer; replaced whenever that customer is uploaded again."""
+    __tablename__ = "customer_samples"
+    __table_args__ = (
+        CheckConstraint(_in("result", SAMPLE_RESULTS), name="ck_customer_samples_result"),
+        Index("ix_customer_samples_p_no", "p_no"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    p_no = Column(Integer, ForeignKey("customers.p_no", ondelete="CASCADE"), nullable=False)
+    inward_no = Column(Integer)
+    sample_date = Column(Date)
+    product = Column(String(255), nullable=False)
+    result = Column(String(16), nullable=False)
+    remark = Column(String(500))
+
+
+class CustomerFollowup(Base):
+    """Append-only follow-up history; uploads never touch it."""
+    __tablename__ = "customer_followups"
+    __table_args__ = (
+        CheckConstraint(_in("stage", FOLLOWUP_STAGES), name="ck_customer_followups_stage"),
+        Index("ix_customer_followups_p_no_id", "p_no", "id"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    p_no = Column(Integer, ForeignKey("customers.p_no", ondelete="RESTRICT"), nullable=False)
+    stage = Column(String(16), nullable=False)
+    note = Column(Text)
+    next_follow_up_on = Column(Date)
+    author = Column(String(255), nullable=False)
+    created_at = _ts()
